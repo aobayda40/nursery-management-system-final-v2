@@ -1,0 +1,11 @@
+# Replit-managed uploaded assets — do not commit
+attached_assets/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+pnpm-debug.log*

@@ -47,3 +47,18 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Environment variables and secrets — never commit real values
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Logs
+*.log
+logs/
+pnpm-debug.log*
+
+# Uploaded/temporary assets (Replit file uploads)
+attached_assets/

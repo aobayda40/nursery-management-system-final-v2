@@ -1,0 +1,2 @@
+- [Reports module export build](reports-export-build.md) — pdfkit/exceljs must be externalized in build.mjs or @swc/helpers resolution breaks at runtime
+- [Reports module formula injection](reports-formula-injection.md) — all CSV/Excel exports need OWASP formula-injection sanitization (prefix dangerous leading chars with apostrophe)

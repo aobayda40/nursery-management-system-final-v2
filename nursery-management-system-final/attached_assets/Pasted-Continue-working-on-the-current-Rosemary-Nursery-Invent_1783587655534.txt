@@ -1,0 +1,136 @@
+Continue working on the current Rosemary Nursery Inventory Management System.
+
+IMPORTANT RULES:
+
+- This workspace is the source of truth.
+- The Reports backend scaffolding already exists and has been committed.
+- Do NOT recreate existing files.
+- Do NOT overwrite existing implementations.
+- Analyze the current codebase before making any changes.
+- Follow the existing architecture, coding style, API patterns, OpenAPI conventions, Prisma models, React component structure, shadcn/ui usage, and Settings module implementation.
+
+Your task is to COMPLETE the Reports module.
+
+=========================================================
+PHASE 1 — ANALYZE
+=========================================================
+
+First inspect the existing implementation and report what already exists:
+
+- Reports API
+- OpenAPI changes
+- Registry
+- Export utilities
+- Report types
+- Existing frontend reports page
+- Generated API client
+- Navigation
+- Permissions
+- Audit logging
+
+Do not modify anything until analysis is complete.
+
+=========================================================
+PHASE 2 — COMPLETE BACKEND
+=========================================================
+
+Verify and complete:
+
+- Report registry
+- Report generation API
+- CSV export
+- Excel export
+- PDF export
+- Filtering
+- Date range handling
+- Validation
+- OpenAPI definitions
+- Operation IDs
+- Zod schemas
+- Role protection
+- Audit logging
+
+Reuse all existing helper utilities whenever possible.
+
+=========================================================
+PHASE 3 — CODE GENERATION
+=========================================================
+
+Run all required code generation.
+
+If generated files are outdated:
+
+- regenerate them
+- fix any generated type issues
+
+Do not manually edit generated files.
+
+=========================================================
+PHASE 4 — FRONTEND
+=========================================================
+
+Replace the placeholder Reports page with a production-ready implementation.
+
+Include:
+
+- Dashboard cards
+- Report selector
+- Date range picker
+- Filters
+- Export buttons
+- Loading states
+- Error handling
+- Empty states
+- Success notifications
+- Responsive layout
+- Consistent UI matching the Settings module
+
+Use existing components and contexts wherever possible.
+
+=========================================================
+PHASE 5 — VERIFICATION
+=========================================================
+
+Run:
+
+- TypeScript checks
+- Build verification
+- API verification
+- Frontend verification
+
+Fix every error.
+
+=========================================================
+PHASE 6 — WORKFLOWS
+=========================================================
+
+Restart the application workflows.
+
+Verify:
+
+- Backend starts successfully
+- Frontend starts successfully
+- Reports page loads
+- Export endpoints work
+- No console errors
+- No TypeScript errors
+
+=========================================================
+PHASE 7 — COMPLETION
+=========================================================
+
+Only after everything is verified:
+
+- Create ONE git commit with a meaningful message.
+
+Do NOT push to GitHub.
+
+Finally provide:
+
+1. Everything completed.
+2. Remaining issues (if any).
+3. Files modified.
+4. Verification results.
+5. Next recommended task.
+
+Do not stop until the Reports module is fully complete or you encounter a real blocker that requires user input.

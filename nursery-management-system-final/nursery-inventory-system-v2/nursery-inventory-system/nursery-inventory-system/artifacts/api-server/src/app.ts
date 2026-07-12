@@ -2,6 +2,8 @@ import express, { type Express } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
+import path from "path";
+import { fileURLToPath } from "url";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -62,5 +64,20 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 app.use("/api", router);
+
+// ── Production: serve the frontend from the same Express process ──────────────
+// This enables a single Render web service for both API and UI.
+// The Vite build outputs to artifacts/rosemary-nursery/dist/public;
+// relative to the compiled dist/index.mjs that is two levels up.
+if (process.env["NODE_ENV"] === "production") {
+  const frontendDist = fileURLToPath(
+    new URL("../../rosemary-nursery/dist/public", import.meta.url),
+  );
+  app.use(express.static(frontendDist));
+  // SPA fallback — any non-API path returns index.html so React Router works
+  app.use((_req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 export default app;

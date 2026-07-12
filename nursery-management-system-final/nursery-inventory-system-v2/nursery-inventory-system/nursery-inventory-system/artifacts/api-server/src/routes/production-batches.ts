@@ -36,10 +36,15 @@ function calcCosts(
   chemicalCost: number,
   waterCost: number,
   otherCosts: number,
+  rootstockQuantity: number,
   successfulPlants: number,
 ) {
-  const total =
+  // Unit cost = sum of all per-plant cost inputs
+  // Total production cost = unit cost × rootstock quantity
+  // Cost per successful plant = total production cost ÷ successful plants
+  const unitCost =
     laborCost + potCost + soilCost + fertilizerCost + chemicalCost + waterCost + otherCosts;
+  const total = unitCost * rootstockQuantity;
   const perPlant = successfulPlants > 0 ? total / successfulPlants : 0;
   return { totalProductionCost: total, costPerPlant: perPlant };
 }
@@ -193,6 +198,7 @@ router.post("/production-batches", async (req, res): Promise<void> => {
     chemicalCost,
     waterCost,
     otherCosts,
+    rootstockQuantity,
     successfulPlants,
   );
 
@@ -301,6 +307,7 @@ router.put("/production-batches/:id", async (req, res): Promise<void> => {
   const newSuccessful = successfulPlants ?? existing.successfulPlants;
   const successfulDelta = newSuccessful - existing.successfulPlants;
   const newCurrentQuantity = Math.max(0, existing.currentQuantity + successfulDelta);
+  const newRootstock = rootstockQuantity ?? existing.rootstockQuantity;
   const newLabor = laborCost ?? toNum(existing.laborCost);
   const newPot = potCost ?? toNum(existing.potCost);
   const newSoil = soilCost ?? toNum(existing.soilCost);
@@ -317,6 +324,7 @@ router.put("/production-batches/:id", async (req, res): Promise<void> => {
     newChemical,
     newWater,
     newOther,
+    newRootstock,
     newSuccessful,
   );
 

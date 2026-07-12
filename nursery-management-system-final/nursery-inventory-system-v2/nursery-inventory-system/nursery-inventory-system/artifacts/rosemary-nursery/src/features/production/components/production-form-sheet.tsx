@@ -76,19 +76,23 @@ export function ProductionFormSheet({ open, onOpenChange, batchToEdit }: Props) 
     }
   }, [open, batchToEdit, form]);
 
-  const rootstockQuantity = form.watch("rootstockQuantity") || 0;
-  const successfulPlants = form.watch("successfulPlants") || 0;
-  const failedPlants = form.watch("failedPlants") || 0;
-  const laborCost = form.watch("laborCost") || 0;
-  const potCost = form.watch("potCost") || 0;
-  const soilCost = form.watch("soilCost") || 0;
-  const fertilizerCost = form.watch("fertilizerCost") || 0;
-  const chemicalCost = form.watch("chemicalCost") || 0;
-  const waterCost = form.watch("waterCost") || 0;
-  const otherCosts = form.watch("otherCosts") || 0;
+  const rootstockQuantity = Number(form.watch("rootstockQuantity")) || 0;
+  const successfulPlants = Number(form.watch("successfulPlants")) || 0;
+  const failedPlants = Number(form.watch("failedPlants")) || 0;
+  const laborCost = Number(form.watch("laborCost")) || 0;
+  const potCost = Number(form.watch("potCost")) || 0;
+  const soilCost = Number(form.watch("soilCost")) || 0;
+  const fertilizerCost = Number(form.watch("fertilizerCost")) || 0;
+  const chemicalCost = Number(form.watch("chemicalCost")) || 0;
+  const waterCost = Number(form.watch("waterCost")) || 0;
+  const otherCosts = Number(form.watch("otherCosts")) || 0;
 
-  const totalProductionCost =
+  // Unit cost = sum of all per-plant cost inputs
+  // Total production cost = unit cost × rootstock quantity
+  // Cost per successful plant = total production cost ÷ successful plants
+  const unitCost =
     laborCost + potCost + soilCost + fertilizerCost + chemicalCost + waterCost + otherCosts;
+  const totalProductionCost = unitCost * rootstockQuantity;
   const costPerPlant = successfulPlants > 0 ? totalProductionCost / successfulPlants : 0;
   const accountedFor = successfulPlants + failedPlants;
   const quantityMismatch = accountedFor > rootstockQuantity;
